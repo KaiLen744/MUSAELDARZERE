@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="Small-group journeys through Kazakhstan: alpine lakes, steppe, desert canyons and Silk Road cities.">
+  <title>Qazaq Nomad | See Kazakhstan differently</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="weather.css">
+  <link rel="stylesheet" href="i18n.css">
+  <style>
+    :root {
+      --paper: #f6f5f0;
+      --ink: #192b2d;
+      --muted: #62706d;
+      --green: #214f43;
+      --green-deep: #173c34;
+      --coral: #e6684c;
+      --line: #dedfd8;
+      --white: #fff;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); font-size: 15px; line-height: 1.55; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #e6a14c; outline-offset: 3px; }
+    .wrap { width: min(1200px, calc(100% - 48px)); margin-inline: auto; }
+
+    .topline { height: 34px; display: flex; align-items: center; justify-content: center; background: var(--green-deep); color: #f4f3ed; font-size: 11px; letter-spacing: .08em; }
+    .topline span { color: #f3b07f; margin-inline: 5px; }
+    .site-header { position: sticky; z-index: 20; top: 0; background: rgba(246,245,240,.96); border-bottom: 1px solid rgba(25,43,45,.09); backdrop-filter: blur(12px); }
+    .nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; letter-spacing: .12em; white-space: nowrap; }
+    .brand-mark { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 50%; color: white; background: var(--green); font-family: var(--serif); font-size: 18px; letter-spacing: 0; }
+    .nav-links { display: flex; align-items: center; gap: 31px; color: #44524e; font-size: 13px; }
+    .nav-links a:hover, .footer-links a:hover { color: var(--coral); }
+    .nav-cta, .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 0 19px; border: 0; border-radius: 3px; background: var(--green); color: white; font-size: 12px; font-weight: 600; transition: background .2s, transform .2s; cursor: pointer; }
+    .nav-cta:hover, .button:hover { background: var(--green-deep); transform: translateY(-1px); }
+    .menu-toggle { display: none; border: 0; background: none; color: var(--ink); font-size: 23px; cursor: pointer; }
+
+    .hero { position: relative; min-height: 610px; display: flex; align-items: center; overflow: hidden; color: white; background: #25453d url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=88') center 53% / cover no-repeat; }
+    .hero::before { position: absolute; inset: 0; content: ''; background: linear-gradient(90deg, rgba(10,28,29,.72) 0%, rgba(12,33,32,.48) 42%, rgba(18,34,32,.04) 100%), linear-gradient(0deg, rgba(12,29,30,.25), transparent 55%); }
+    .hero-inner { position: relative; z-index: 1; padding-block: 94px 113px; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: #eec29e; font-size: 11px; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; }
+    .eyebrow::before { width: 27px; height: 1px; content: ''; background: currentColor; }
+    .hero h1 { max-width: 700px; margin: 22px 0 17px; font-family: var(--serif); font-size: clamp(52px, 7vw, 88px); font-weight: 500; letter-spacing: 0; line-height: 1.02; }
+    .hero h1 em { color: #f4bc8e; font-weight: 500; }
+    .hero-copy { max-width: 475px; margin: 0; color: rgba(255,255,255,.86); font-size: 16px; }
+    .hero-actions { display: flex; align-items: center; gap: 23px; margin-top: 30px; }
+    .button-light { background: #f4bc8e; color: #213b36; }
+    .button-light:hover { background: white; }
+    .text-link { display: inline-flex; align-items: center; gap: 8px; color: white; font-size: 13px; font-weight: 600; }
+    .text-link span { font-size: 18px; transition: transform .2s; }
+    .text-link:hover span { transform: translateX(4px); }
+    .hero-note { position: absolute; right: max(24px, calc((100vw - 1200px) / 2)); bottom: 31px; z-index: 1; display: flex; align-items: center; gap: 10px; color: white; font-size: 11px; letter-spacing: .06em; }
+    .hero-note::before { width: 22px; height: 1px; content: ''; background: #f4bc8e; }
+
+    .trust-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding-block: 25px; border-bottom: 1px solid var(--line); }
+    .trust-item { display: flex; align-items: center; justify-content: center; gap: 11px; color: #52605c; font-size: 12px; }
+    .trust-item strong { color: var(--ink); font-size: 13px; }
+    .trust-icon { color: var(--coral); font-size: 18px; }
+
+    section.content-section { padding-block: 100px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 31px; }
+    .section-kicker { margin: 0 0 10px; color: var(--coral); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    h2 { margin: 0; font-family: var(--serif); font-size: clamp(36px, 4vw, 51px); font-weight: 500; letter-spacing: 0; line-height: 1.08; }
+    .section-intro { max-width: 405px; margin: 0; color: var(--muted); font-size: 13px; }
+    .catalog-tools { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 24px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-button { min-height: 34px; padding: 0 13px; border: 1px solid var(--line); border-radius: 2px; background: transparent; color: #59645f; font-size: 11px; cursor: pointer; transition: all .2s; }
+    .filter-button:hover, .filter-button.active { border-color: var(--green); background: var(--green); color: white; }
+    .search-box { position: relative; width: min(240px, 100%); }
+    .search-box span { position: absolute; left: 12px; top: 50%; transform: translateY(-52%); color: #728078; }
+    .search-box input { width: 100%; height: 37px; padding: 0 12px 0 34px; border: 1px solid var(--line); border-radius: 2px; background: transparent; color: var(--ink); font-size: 11px; }
+    .destination-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 17px; }
+    .destination-card { min-width: 0; background: var(--white); border: 1px solid #e8e8e1; animation: rise-in .45s both; }
+    .destination-card[hidden] { display: none; }
+    @keyframes rise-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .destination-image { position: relative; height: 190px; overflow: hidden; background: #d3d9d2; }
+    .destination-image img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .5s; }
+    .destination-card:hover .destination-image img { transform: scale(1.04); }
+    .destination-body h3 a { color: inherit; }
+    .destination-body h3 a:hover { color: var(--green); }
+    .destination-tag { position: absolute; left: 12px; top: 12px; padding: 5px 8px; background: rgba(246,245,240,.94); color: var(--green); font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .favorite { position: absolute; top: 9px; right: 10px; width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255,255,255,.92); color: #394842; font-size: 19px; cursor: pointer; }
+    .favorite[aria-pressed="true"] { color: #d94f4c; }
+    .destination-body { padding: 16px 15px 15px; }
+    .destination-location { margin: 0 0 5px; color: #79827b; font-size: 10px; letter-spacing: .03em; }
+    .destination-body h3 { margin: 0; font-family: var(--serif); font-size: 21px; font-weight: 500; line-height: 1.2; }
+    .destination-body > p:not(.destination-location) { min-height: 42px; margin: 9px 0 13px; color: #5d6863; font-size: 11px; line-height: 1.55; }
+    .route-details { margin: -4px 0 12px; color: #5d6863; font-size: 10px; }
+    .route-details summary { width: fit-content; color: var(--green); font-weight: 700; cursor: pointer; }
+    .route-details p { margin: 6px 0 0; line-height: 1.5; }
+    .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 11px; border-top: 1px solid #ecece7; color: #69736d; font-size: 10px; }
+    .map-link { color: var(--green); font-weight: 700; white-space: nowrap; }
+    .map-link:hover { color: var(--coral); }
+    .no-results { display: none; grid-column: 1 / -1; padding: 35px; text-align: center; color: var(--muted); }
+    .no-results.visible { display: block; }
+
+    .story-band { background: #e8eee8; }
+    .story-layout { display: grid; grid-template-columns: 1fr 1fr; min-height: 490px; }
+    .story-photo { min-height: 430px; background: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85') center / cover no-repeat; }
+    .story-copy { display: flex; flex-direction: column; justify-content: center; padding: 64px clamp(35px, 7vw, 100px); }
+    .story-copy h2 { max-width: 450px; font-size: clamp(36px, 4.1vw, 54px); }
+    .story-copy > p:not(.section-kicker) { max-width: 420px; margin: 18px 0 23px; color: #56655f; font-size: 13px; }
+    .story-points { display: grid; gap: 13px; margin: 0 0 27px; padding: 0; list-style: none; color: #394a44; font-size: 12px; }
+    .story-points li::before { content: '✓'; margin-right: 10px; color: var(--coral); font-weight: 700; }
+    .story-copy .button { align-self: flex-start; }
+
+    .planner-section { background: var(--green-deep); color: white; }
+    .planner-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 80px; align-items: center; }
+    .planner-section .section-kicker { color: #f3b07f; }
+    .planner-section h2 { max-width: 460px; }
+    .planner-copy { max-width: 410px; margin: 15px 0 0; color: #c5d0c8; font-size: 13px; }
+    .planner-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 13px; padding: 20px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); }
+    .field label { display: block; margin-bottom: 6px; color: #d5ded8; font-size: 10px; }
+    .field select, .field input { width: 100%; height: 43px; padding: 0 11px; border: 1px solid rgba(255,255,255,.25); border-radius: 2px; background: #f8f7f1; color: var(--ink); font-size: 11px; }
+    .planner-form .button { grid-column: 1 / -1; height: 43px; white-space: nowrap; }
+    .planner-result { display: none; grid-column: 1 / -1; padding: 15px 3px 1px; border-top: 1px solid rgba(255,255,255,.2); color: #e4ece6; font-size: 12px; }
+    .planner-result.visible { display: block; }
+    .planner-result strong { display: block; margin-bottom: 5px; color: #f3b07f; font-size: 13px; }
+    .planner-result a { display: inline-block; margin-top: 8px; color: white; text-decoration: underline; text-underline-offset: 3px; }
+    .extra-services { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; border: 0; }
+    .extra-services legend { margin-bottom: 7px; color: #d5ded8; font-size: 10px; }
+    .extra-option { min-height: 41px; display: flex; align-items: center; gap: 8px; padding: 7px 9px; border: 1px solid rgba(255,255,255,.17); color: #e4ece6; font-size: 10px; cursor: pointer; }
+    .extra-option input { width: 14px; height: 14px; flex: 0 0 auto; margin: 0; accent-color: #f3b07f; }
+    .cost-lines { display: grid; gap: 6px; margin-top: 10px; }
+    .cost-line { display: flex; justify-content: space-between; gap: 15px; color: #d2ddd5; font-size: 11px; }
+    .cost-line strong { margin: 0; color: white; font-size: 11px; white-space: nowrap; }
+    .cost-note { display: block; margin-top: 9px; color: #b8c8be; font-size: 10px; }
+
+    .stay-heading { align-items: end; }
+    .stay-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .stay-item { padding: 24px 20px 24px 0; }
+    .stay-item + .stay-item { padding-left: 20px; border-left: 1px solid var(--line); }
+    .stay-kind { color: var(--coral); font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .stay-item h3 { margin: 8px 0 5px; font-family: var(--serif); font-size: 20px; font-weight: 500; }
+    .stay-address { min-height: 38px; margin: 0 0 13px; color: var(--muted); font-size: 10px; }
+    .stay-links { display: flex; gap: 14px; font-size: 10px; font-weight: 700; }
+    .stay-links a { color: var(--green); }
+    .stay-links a:hover { color: var(--coral); }
+    .hotel-catalog-section { background: #fff; }
+    .hotel-search { display: grid; grid-template-columns: 1.15fr 1fr 1fr .8fr auto; align-items: end; gap: 10px; margin: 25px 0 15px; padding: 17px; background: #edf0e9; }
+    .hotel-field label { display: block; margin-bottom: 6px; color: #53615b; font-size: 10px; }
+    .hotel-field input, .hotel-field select { width: 100%; height: 42px; padding: 0 10px; border: 1px solid #d5dad1; border-radius: 2px; background: white; color: var(--ink); font-size: 11px; }
+    .hotel-search .button { height: 42px; white-space: nowrap; }
+    .hotel-results-meta { margin: 0 0 13px; color: var(--muted); font-size: 11px; }
+    .hotel-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+    .hotel-card { min-width: 0; display: flex; flex-direction: column; border: 1px solid #e4e6df; background: white; }
+    .hotel-card[hidden] { display: none; }
+    .hotel-photo { position: relative; height: 190px; overflow: hidden; background: #d3d9d2; }
+    .hotel-photo img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .hotel-type { position: absolute; left: 11px; top: 11px; padding: 5px 8px; background: rgba(246,245,240,.95); color: var(--green); font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .hotel-copy { flex: 1; padding: 15px; }
+    .hotel-city { margin: 0 0 5px; color: #79827b; font-size: 10px; }
+    .hotel-copy h3 { margin: 0; font-family: var(--serif); font-size: 21px; font-weight: 500; line-height: 1.2; }
+    .hotel-rating { margin: 7px 0; color: #a45b25; font-size: 10px; font-weight: 700; }
+    .hotel-address { min-height: 32px; margin: 0; color: var(--muted); font-size: 10px; }
+    .hotel-bottom { display: flex; align-items: end; justify-content: space-between; gap: 10px; margin-top: 15px; padding-top: 12px; border-top: 1px solid #ecece7; }
+    .hotel-price { color: #5d6863; font-size: 9px; }
+    .hotel-price strong { display: block; color: var(--ink); font-size: 17px; }
+    .hotel-actions { display: flex; align-items: center; gap: 11px; }
+    .hotel-map { color: var(--green); font-size: 10px; font-weight: 700; white-space: nowrap; }
+    .hotel-request { min-height: 36px; padding: 0 11px; border: 0; border-radius: 2px; background: var(--green); color: white; font-size: 10px; font-weight: 600; cursor: pointer; }
+    .hotel-request:hover { background: var(--green-deep); }
+    .hotel-empty { display: none; grid-column: 1 / -1; padding: 30px; color: var(--muted); text-align: center; }
+    .hotel-empty.visible { display: block; }
+    .hotel-disclaimer { margin: 15px 0 0; color: #737d76; font-size: 10px; }
+    .stay-dialog { width: min(460px, calc(100% - 32px)); padding: 27px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
+    .stay-dialog::backdrop { background: rgba(12, 31, 29, .64); }
+    .dialog-close { float: right; width: 34px; height: 34px; border: 1px solid var(--line); background: transparent; color: var(--ink); font-size: 20px; cursor: pointer; }
+    .stay-dialog .section-kicker { margin-top: 5px; }
+    .stay-dialog h2 { margin: 8px 0; font-size: 34px; }
+    .stay-dialog-copy { color: var(--muted); font-size: 12px; }
+    .stay-demo-result { display: none; margin-top: 16px; padding: 12px; background: #e8eee8; color: var(--green-deep); font-size: 11px; }
+    .stay-demo-result.visible { display: block; }
+    .stay-dialog .button { margin-top: 17px; }
+
+    .travel-strip { padding-block: 28px; background: #e9e9e1; }
+    .travel-row { display: grid; grid-template-columns: 1.1fr repeat(3, 1fr); gap: 30px; align-items: center; }
+    .travel-row h2 { font-size: 23px; }
+    .travel-tip { display: flex; gap: 10px; align-items: flex-start; color: #56635d; font-size: 10px; }
+    .travel-tip strong { display: block; margin-bottom: 2px; color: var(--ink); font-size: 11px; }
+    .travel-tip span { color: var(--coral); font-size: 17px; }
+
+    .site-footer { padding-block: 38px; background: #152e2b; color: #eaf0e9; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .footer-brand p { margin: 7px 0 0; color: #adbbb3; font-size: 10px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 23px; color: #d6dfd8; font-size: 11px; }
+    .footer-note { color: #adbbb3; font-size: 10px; text-align: right; }
+
+    @media (max-width: 960px) {
+      .destination-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .planner-layout { grid-template-columns: 1fr; gap: 28px; }
+      .story-copy { padding-inline: 38px; }
+      .stay-grid { grid-template-columns: repeat(2, 1fr); }
+      .hotel-search { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hotel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stay-item:nth-child(3) { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+      .stay-item:nth-child(4) { border-top: 1px solid var(--line); }
+      .travel-row { grid-template-columns: repeat(2, 1fr); }
+      .section-intro { max-width: 320px; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 34px, 540px); }
+      .topline { height: 31px; font-size: 9px; }
+      .nav { min-height: 64px; }
+      .nav-cta { min-height: 38px; padding-inline: 12px; font-size: 10px; }
+      .menu-toggle { display: block; }
+      .nav-links { position: absolute; top: 63px; left: 0; right: 0; display: none; align-items: stretch; gap: 0; padding: 8px 17px 15px; border-bottom: 1px solid var(--line); background: var(--paper); }
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 11px 3px; border-bottom: 1px solid #e6e5de; }
+      .hero { min-height: 570px; background-position: 58% center; }
+      .hero::before { background: linear-gradient(90deg, rgba(10,28,29,.73), rgba(12,33,32,.24)), linear-gradient(0deg, rgba(12,29,30,.33), transparent 58%); }
+      .hero-inner { padding-block: 78px 105px; }
+      .hero h1 { max-width: 480px; font-size: clamp(49px, 13vw, 72px); }
+      .hero-copy { max-width: 370px; font-size: 14px; }
+      .hero-note { right: 17px; bottom: 23px; font-size: 9px; }
+      .trust-row { grid-template-columns: 1fr; gap: 11px; padding-block: 18px; }
+      .trust-item { justify-content: flex-start; font-size: 11px; }
+      section.content-section { padding-block: 70px; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 12px; margin-bottom: 23px; }
+      .section-intro { max-width: 440px; }
+      .catalog-tools { align-items: stretch; flex-direction: column-reverse; }
+      .search-box { width: 100%; }
+      .destination-grid { gap: 11px; }
+      .destination-image { height: 145px; }
+      .destination-body { padding: 12px 11px; }
+      .destination-body h3 { font-size: 18px; }
+      .destination-body > p:not(.destination-location) { min-height: 53px; font-size: 10px; }
+      .card-meta { align-items: flex-start; flex-direction: column; gap: 5px; }
+      .story-layout { grid-template-columns: 1fr; }
+      .story-photo { min-height: 280px; }
+      .story-copy { padding: 43px 24px 50px; }
+      .planner-form { grid-template-columns: 1fr 1fr; padding: 14px; }
+      .planner-result { grid-column: 1 / -1; }
+      .stay-grid { grid-template-columns: 1fr; }
+      .hotel-search { grid-template-columns: 1fr 1fr; padding: 13px; }
+      .hotel-search .button { grid-column: 1 / -1; }
+      .hotel-grid { grid-template-columns: 1fr; }
+      .hotel-photo { height: 195px; }
+      .hotel-actions { gap: 8px; }
+      .hotel-request { padding-inline: 9px; }
+      .stay-dialog { padding: 21px; }
+      .stay-item, .stay-item + .stay-item { padding: 17px 0; border-left: 0; border-top: 1px solid var(--line); }
+      .stay-item:first-child { border-top: 0; }
+      .stay-address { min-height: auto; }
+      .travel-row { grid-template-columns: 1fr; gap: 18px; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+      .footer-note { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline">SMALL GROUPS <span>✦</span> BIG COUNTRY <span>✦</span> LOCAL KNOWLEDGE</div>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Qazaq Nomad home"><span class="brand-mark">Q</span> QAZAQ NOMAD</a>
+      <nav class="nav-links" id="site-navigation" aria-label="Main navigation">
+        <a href="#places">Places</a>
+        <a href="#weather">Weather</a>
+        <a href="#journey">Our approach</a>
+        <a href="#hotel-catalog">Where to stay</a>
+        <a href="#getting-here">Travel notes</a>
+        <div class="language-picker" role="group" aria-label="Choose language">
+          <button type="button" data-language="en" aria-pressed="true">EN</button>
+          <button type="button" data-language="kk" aria-pressed="false">ҚАЗ</button>
+          <button type="button" data-language="ru" aria-pressed="false">РУС</button>
+        </div>
+      </nav>
+      <a class="nav-cta" href="#planner">Plan your trip <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-label="Discover Kazakhstan">
+      <div class="wrap hero-inner">
+        <div class="eyebrow">A different kind of journey</div>
+        <h1>Kazakhstan,<br><em>beyond the expected.</em></h1>
+        <p class="hero-copy">From high-altitude lakes to the open steppe, discover a country that feels like several worlds in one.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="#places">Explore the country <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#planner">Build your itinerary <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="hero-note">Tian Shan Mountains · Southeastern Kazakhstan</div>
+    </section>
+
+    <div class="wrap trust-row" aria-label="Our travel style">
+      <div class="trust-item"><span class="trust-icon" aria-hidden="true">◈</span><span><strong>Thoughtful routes</strong> <span>made for real travel</span></span></div>
+      <div class="trust-item"><span class="trust-icon" aria-hidden="true">⌁</span><span><strong>Local perspective</strong> <span>at every stop</span></span></div>
+      <div class="trust-item"><span class="trust-icon" aria-hidden="true">✳</span><span><strong>Wild landscapes</strong> <span>without the rush</span></span></div>
+    </div>
+
+    <section class="content-section" id="places">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="section-kicker">A country of contrasts</p><h2>Find your kind of wild.</h2></div>
+          <p class="section-intro">Eight unforgettable starting points, from Silk Road courtyards to the quiet blue of an alpine lake. Pick a landscape and start exploring.</p>
+        </div>
+        <div class="catalog-tools">
+          <div class="filters" role="group" aria-label="Filter destinations">
+            <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All places</button>
+            <button class="filter-button" type="button" data-filter="mountains" aria-pressed="false">Mountains & lakes</button>
+            <button class="filter-button" type="button" data-filter="desert" aria-pressed="false">Desert & steppe</button>
+            <button class="filter-button" type="button" data-filter="culture" aria-pressed="false">Culture & cities</button>
+          </div>
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="place-search" type="search" placeholder="Search destinations" aria-label="Search destinations"></label>
+        </div>
+
+        <div class="destination-grid" id="destination-grid">
+          <article class="destination-card" data-category="mountains" data-search="kolsai kaindy lakes mountains almaty sary-bulak">
+            <div class="destination-image"><img src="https://images.unsplash.com/photo-1501785888041-af3ef2852c3b?auto=format&fit=crop&w=800&q=82" alt="Mountain lake framed by forest" loading="lazy"><span class="destination-tag">Mountains & lakes</span><button class="favorite" type="button" aria-label="Save Kolsai and Kaindy Lakes" aria-pressed="false">♡</button></div>
+            <div class="destination-body"><p class="destination-location">Saty village, Almaty Region · 300 km from Almaty</p><h3>Kolsai & Kaindy Lakes</h3><p>Three turquoise lakes and a sunken forest beneath the Tian Shan peaks.</p><details class="route-details"><summary>Getting there</summary><p>Drive via Kegen to Saty village (about 4–5 hours); continue to the lakes by local 4x4 or guided transfer. Kaindy’s final stretch is rough.</p></details><div class="card-meta"><span>Best from May to October</span><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Kolsai+Lakes+National+Park+Kazakhstan" target="_blank" rel="noopener">Open map ↗</a></div></div>
+          </article>
+          <article class="destination-card" data-category="desert" data-search="charyn canyon valley castles almaty">
+            <div class="destination-image"><img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=800&q=82" alt="Sculpted red rock desert landscape" loading="lazy"><span class="destination-tag">Desert & steppe</span><button class="favorite" type="button" aria-label="Save Charyn Canyon" aria-pressed="false">♡</button></div>
+            <div class="destination-body"><p class="destination-location">Charyn National Park · 220 km from Almaty</p><h3>Charyn Canyon</h3><p>Follow the Valley of Castles through rust-red cliffs carved by the wind.</p><details class="route-details"><summary>Getting there</summary><p>Take the Almaty–Khorgos road east, then follow signs toward the park entrance. Go by rental car or day tour; allow 3–4 hours each way.</p></details><div class="card-meta"><span>Allow a full day</span><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Charyn+Canyon+National+Park+Kazakhstan" target="_blank" rel="noopener">Open map ↗</a></div></div>
+          </article>
+          <article class="destination-card" data-category="mountains" data-search="almaty medeau kok-tobe city mountains">
+            <div class="destination-image"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=82" alt="Snowy mountain peaks under a starry sky" loading="lazy"><span class="destination-tag">City & mountains</span><button class="favorite" type="button" aria-label="Save Almaty and Medeu" aria-pressed="false">♡</button></div>
+            <div class="destination-body"><p class="destination-location">Almaty · Gateway to the Tian Shan</p><h3>Almaty & Medeu</h3><p>A leafy city with mountain trails, the high-altitude Medeu rink and Kok Tobe views.</p><details class="route-details"><summary>Getting there</summary><p>Medeu is about 15 km from central Almaty; take a city bus or taxi up Dostyk Avenue. Reach Kok Tobe by cable car from central Almaty.</p></details><div class="card-meta"><span>Great year-round</span><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Medeu+Almaty+Kazakhstan" target="_blank" rel="noopener">Open map ↗</a></div></div>
+          </article>
+          <article class="destination-card" data-category="desert" data-search="altyn emel singing dune aktau katutau almaty">
+            <div class="destination-image"><img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=800&q=82" alt="Open wilderness beneath distant mountains" loading="lazy"><span class="destination-tag">Desert & steppe</span><button class="favorite" type="button" aria-label="Save Altyn-Emel" aria-pressed="false">♡</button></div>
+            <div class="destination-body"><p class="destination-location">Basshy village, Jetisu Region · 260 km from Almaty</p><h3>Altyn-Emel National Park</h3><p>Hear the Singing Dune and explore the striped, otherworldly Aktau hills.</p><details class="route-details"><summary>Getting there</summary><p>Drive through Konaev toward Basshy village, where the park visitor centre is located. A 4x4 and park entry arrangements are recommended.</p></details><div class="card-meta"><span>Best from April to October</span><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Altyn+Emel+National+Park+Kazakhstan" target="_blank" rel="noopener">Open map ↗</a></div></div>
+          </article>
+          <article class="destination-card" data-category="desert" data-search="mangystau boszhira bozjyra caspian aktau desert">
+            <div class="destination-image"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=82" alt="Wide open desert plain at golden hour" loading="lazy"><span class="destination-tag">Desert & steppe</span><button class="favorite" type="button" aria-label="Save Mangystau and Boszhira" aria-pressed="false">♡</button></div>
+            <div class="destination-body"><p class="destination-location">Mangystau Region · 300 km from Aktau</p><h3>Mangystau & Boszhira</h3><p>White chalk cliffs, vast plateaus and the surreal Fangs of Boszhira.</p><details class="route-details"><summary>Getting there</summary><p>Fly to Aktau, then join a multi-day 4x4 expedition. The final roads to Boszhira are remote and unpaved; do not rely on a standard city taxi.</p></details><div class="card-meta"><span>Allow 3–5 days</span><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Boszhira+Tract+Mangystau+Kazakhstan" target="_blank" rel="noopener">Open map ↗</a></div></div>
+          </article>
+          <article class="destination-card" data-category="culture" data-search="turkistan mausoleum khoja ahmed yasawi silk road shymkent">
+            <div class="destination-image"><img src="https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=800&q=82" alt="Ornate historic Islamic architecture" loading="lazy"><span class="destination-tag">Culture & history</span><button class="favorite" type="button" aria-label="Save Turkistan" aria-pressed="false">♡</button></div>
+            <div class="destination-body"><p class="destination-location">Turkistan city · 165 km from Shymkent</p><h3>Turkistan</h3><p>Step into Silk Road history at the UNESCO-listed Mausoleum of Khoja Ahmed Yasawi.</p><details class="route-details"><summary>Getting there</summary><p>Fly or take a train to Turkistan, then take a short taxi ride to the mausoleum in the city centre. Shymkent is the nearest major city, about 2–3 hours by road.</p></details><div class="card-meta"><span>Allow 1–2 days</span><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Mausoleum+of+Khoja+Ahmed+Yasawi+Turkistan" target="_blank" rel="noopener">Open map ↗</a></div></div>
+          </article>
+          <article class="destination-card" data-category="mountains" data-search="burabay borovoe lake forest astana koksetau">
+            <div class="destination-image"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=800&q=82" alt="Sunrise over a forested mountain lake" loading="lazy"><span class="destination-tag">Lakes & forest</span><button class="favorite" type="button" aria-label="Save Burabay" aria-pressed="false">♡</button></div>
+            <div class="destination-body"><p class="destination-location">Akmola Region · 250 km from Astana</p><h3>Burabay National Park</h3><p>Pine-scented trails, clear lakes and the granite silhouette of Okzhetpes.</p><details class="route-details"><summary>Getting there</summary><p>Take a train from Astana to Kurort-Borovoe station, then a short taxi to the resort area; driving takes about 3 hours.</p></details><div class="card-meta"><span>Lovely from June to September</span><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Burabay+National+Park+Kazakhstan" target="_blank" rel="noopener">Open map ↗</a></div></div>
+          </article>
+          <article class="destination-card" data-category="culture" data-search="astana nur-sultan capital architecture bayterek city">
+            <div class="destination-image"><img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=800&q=82" alt="Modern city skyline seen across the river" loading="lazy"><span class="destination-tag">Culture & cities</span><button class="favorite" type="button" aria-label="Save Astana" aria-pressed="false">♡</button></div>
+            <div class="destination-body"><p class="destination-location">Astana · Northern Kazakhstan</p><h3>Astana</h3><p>Bold contemporary architecture, riverside promenades and the soaring Bayterek Tower.</p><details class="route-details"><summary>Getting there</summary><p>Fly or take an intercity train to Astana. From Nursultan Nazarbayev International Airport, reach the centre by taxi or city bus.</p></details><div class="card-meta"><span>Best from May to September</span><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Bayterek+Tower+Astana+Kazakhstan" target="_blank" rel="noopener">Open map ↗</a></div></div>
+          </article>
+          <p class="no-results" id="no-results">No places match that search. Try another landscape or region.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section weather-section" id="weather">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="section-kicker">A forecast for the road</p><h2>Weather across Kazakhstan.</h2></div><p class="section-intro">Current conditions and today’s high and low for the places on your route. Refresh any location for the latest forecast.</p></div>
+        <div class="weather-grid" id="weather-grid" aria-label="Live weather across eight destinations"></div>
+        <p class="weather-source">Forecast data from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Weather can change quickly, especially in the mountains and remote steppe.</p>
+      </div>
+    </section>
+
+    <section class="story-band" id="journey">
+      <div class="story-layout">
+        <div class="story-photo" role="img" aria-label="Mountain landscape in Kazakhstan"></div>
+        <div class="story-copy">
+          <p class="section-kicker">Travel, with a little more meaning</p>
+          <h2>Not just a place to pass through.</h2>
+          <p>We connect the big landscapes with the small details: a family-run guesthouse, a long tea break, the best light on a canyon wall.</p>
+          <ul class="story-points"><li>Small groups and unhurried days</li><li>Local guides who know the back roads</li><li>Thoughtful stays, from city hotels to yurt camps</li></ul>
+          <a class="button" href="#planner">Find your route <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section planner-section" id="planner">
+      <div class="wrap planner-layout">
+        <div><p class="section-kicker">A good place to begin</p><h2>Plan your Kazakhstan trip.</h2><p class="planner-copy">Choose a landscape, set your group size and add the comforts you want. Get a rough budget and a route to start from.</p></div>
+        <form class="planner-form" id="planner-form">
+          <div class="field"><label for="trip-style">I’m drawn to</label><select id="trip-style" name="style"><option value="mountains">Alpine lakes & mountains</option><option value="desert">Canyons & wide-open country</option><option value="culture">Silk Road cities & culture</option><option value="mix">A little of everything</option></select></div>
+          <div class="field"><label for="trip-days">Days available</label><input id="trip-days" name="days" type="number" min="2" max="21" value="7" required></div>
+          <div class="field"><label for="trip-people">Travellers</label><input id="trip-people" name="people" type="number" min="1" max="12" value="2" required></div>
+          <div class="field"><label for="trip-stay">Accommodation</label><select id="trip-stay" name="stay"><option value="55">Guesthouse · $55 / room / night</option><option value="110" selected>Comfort hotel · $110 / room / night</option><option value="250">Premium hotel · $250 / room / night</option><option value="0">Arrange my own stay · $0</option></select></div>
+          <fieldset class="extra-services">
+            <legend>Optional services</legend>
+            <label class="extra-option"><input type="checkbox" name="extras" value="airport" data-rate="45" data-unit="group"> Airport transfer · $45 / group</label>
+            <label class="extra-option"><input type="checkbox" name="extras" value="meals" data-rate="25" data-unit="person-day"> Meals · $25 / person / day</label>
+            <label class="extra-option"><input type="checkbox" name="extras" value="4x4" data-rate="160" data-unit="day"> Private 4×4 · $160 / day</label>
+            <label class="extra-option"><input type="checkbox" name="extras" value="guide" data-rate="85" data-unit="day"> Private guide · $85 / day</label>
+          </fieldset>
+          <button class="button button-light" type="submit">Calculate trip estimate <span aria-hidden="true">↗</span></button>
+          <div class="planner-result" id="planner-result" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="content-section" id="stays">
+      <div class="wrap">
+        <div class="section-heading stay-heading"><div><p class="section-kicker">Rest well, wherever you land</p><h2>A few good places to stay.</h2></div><p class="section-intro">Explore a short list of city hotels and locally run stays, then browse the full sample catalogue below.</p></div>
+        <div class="stay-grid">
+          <article class="stay-item"><span class="stay-kind">Almaty · City hotel</span><h3>The Ritz-Carlton, Almaty</h3><p class="stay-address">Esentai Tower, Al-Farabi Avenue 77/7, Almaty</p><div class="stay-links"><a href="https://www.google.com/maps/search/?api=1&query=The+Ritz-Carlton+Almaty" target="_blank" rel="noopener">Map & address ↗</a><a href="#hotel-catalog">Check stays ↓</a></div></article>
+          <article class="stay-item"><span class="stay-kind">Almaty · Central stay</span><h3>Kazzhol Hotel Almaty</h3><p class="stay-address">Gogol Street 127/1, Almaty</p><div class="stay-links"><a href="https://www.google.com/maps/search/?api=1&query=Kazzhol+Hotel+Almaty" target="_blank" rel="noopener">Map & address ↗</a><a href="#hotel-catalog">Check stays ↓</a></div></article>
+          <article class="stay-item"><span class="stay-kind">Turkistan · Landmark stay</span><h3>Rixos Turkistan</h3><p class="stay-address">Bekzat Sattarkhanov Avenue 21, Turkistan</p><div class="stay-links"><a href="https://www.google.com/maps/search/?api=1&query=Rixos+Turkistan" target="_blank" rel="noopener">Map & address ↗</a><a href="#hotel-catalog">Check stays ↓</a></div></article>
+          <article class="stay-item"><span class="stay-kind">Astana · Riverside stay</span><h3>The St. Regis Astana</h3><p class="stay-address">1 Kunaev Street, Yesil River, Astana</p><div class="stay-links"><a href="https://www.google.com/maps/search/?api=1&query=The+St+Regis+Astana" target="_blank" rel="noopener">Map & address ↗</a><a href="#hotel-catalog">Check stays ↓</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section hotel-catalog-section" id="hotel-catalog">
+      <div class="wrap">
+        <div class="section-heading stay-heading"><div><p class="section-kicker">Stay finder · Kazakhstan</p><h2>Find a place to land.</h2></div><p class="section-intro">Search a small, hand-picked sample of stays near the cities and landscapes on your route.</p></div>
+        <form class="hotel-search" id="hotel-search-form">
+          <div class="hotel-field"><label for="hotel-city">Destination</label><select id="hotel-city"><option value="all">Anywhere in Kazakhstan</option><option value="almaty">Almaty</option><option value="astana">Astana</option><option value="turkistan">Turkistan</option><option value="saty">Saty & Kolsai</option><option value="basshy">Basshy & Altyn-Emel</option><option value="aktau">Aktau & Mangystau</option><option value="burabay">Burabay</option></select></div>
+          <div class="hotel-field"><label for="hotel-arrival">Check-in</label><input id="hotel-arrival" type="date"></div>
+          <div class="hotel-field"><label for="hotel-departure">Check-out</label><input id="hotel-departure" type="date"></div>
+          <div class="hotel-field"><label for="hotel-guests">Guests</label><select id="hotel-guests"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option></select></div>
+          <button class="button" type="submit">Find stays <span aria-hidden="true">⌕</span></button>
+        </form>
+        <p class="hotel-results-meta" id="hotel-results" aria-live="polite">Showing all sample stays</p>
+        <div class="hotel-grid" id="hotel-grid">
+          <article class="hotel-card" data-city="almaty" data-capacity="3" data-search="ritz carlton luxury esentai city almaty">
+            <div class="hotel-photo"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=82" alt="Modern hotel pool and mountain view" loading="lazy"><span class="hotel-type">City hotel</span></div>
+            <div class="hotel-copy"><p class="hotel-city">Almaty · Esentai district</p><h3>The Ritz-Carlton, Almaty</h3><p class="hotel-rating">★ 5-star hotel · Mountain views</p><p class="hotel-address">Esentai Tower, Al-Farabi Avenue 77/7, Almaty</p><div class="hotel-bottom"><span class="hotel-price"><strong>From $290</strong>per room / night · sample</span><div class="hotel-actions"><a class="hotel-map" href="https://www.google.com/maps/search/?api=1&query=The+Ritz-Carlton+Almaty" target="_blank" rel="noopener">Map ↗</a><button class="hotel-request" type="button" data-hotel-name="The Ritz-Carlton, Almaty" data-hotel-city="Almaty" data-price="$290">View stay</button></div></div></div>
+          </article>
+          <article class="hotel-card" data-city="almaty" data-capacity="3" data-search="kazzhol central hotel gogol almaty">
+            <div class="hotel-photo"><img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=900&q=82" alt="Contemporary hotel building with outdoor pool" loading="lazy"><span class="hotel-type">Central stay</span></div>
+            <div class="hotel-copy"><p class="hotel-city">Almaty · City centre</p><h3>Kazzhol Hotel Almaty</h3><p class="hotel-rating">★ 4-star hotel · Indoor pool</p><p class="hotel-address">Gogol Street 127/1, Almaty</p><div class="hotel-bottom"><span class="hotel-price"><strong>From $85</strong>per room / night · sample</span><div class="hotel-actions"><a class="hotel-map" href="https://www.google.com/maps/search/?api=1&query=Kazzhol+Hotel+Almaty" target="_blank" rel="noopener">Map ↗</a><button class="hotel-request" type="button" data-hotel-name="Kazzhol Hotel Almaty" data-hotel-city="Almaty" data-price="$85">View stay</button></div></div></div>
+          </article>
+          <article class="hotel-card" data-city="almaty" data-capacity="3" data-search="holiday inn almaty timiryazev hotel">
+            <div class="hotel-photo"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=82" alt="Hotel resort with a sunlit swimming pool" loading="lazy"><span class="hotel-type">Business hotel</span></div>
+            <div class="hotel-copy"><p class="hotel-city">Almaty · Bostandyk district</p><h3>Holiday Inn Almaty</h3><p class="hotel-rating">★ 4-star hotel · City base</p><p class="hotel-address">Timiryazev Street 2D, Almaty</p><div class="hotel-bottom"><span class="hotel-price"><strong>From $115</strong>per room / night · sample</span><div class="hotel-actions"><a class="hotel-map" href="https://www.google.com/maps/search/?api=1&query=Holiday+Inn+Almaty" target="_blank" rel="noopener">Map ↗</a><button class="hotel-request" type="button" data-hotel-name="Holiday Inn Almaty" data-hotel-city="Almaty" data-price="$115">View stay</button></div></div></div>
+          </article>
+          <article class="hotel-card" data-city="astana" data-capacity="3" data-search="st regis astana riverside yesil luxury hotel">
+            <div class="hotel-photo"><img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=900&q=82" alt="Elegant hotel exterior at dusk" loading="lazy"><span class="hotel-type">Riverside hotel</span></div>
+            <div class="hotel-copy"><p class="hotel-city">Astana · Ishim River</p><h3>The St. Regis Astana</h3><p class="hotel-rating">★ 5-star hotel · Riverside</p><p class="hotel-address">1 Kunaev Street, Yesil River, Astana</p><div class="hotel-bottom"><span class="hotel-price"><strong>From $280</strong>per room / night · sample</span><div class="hotel-actions"><a class="hotel-map" href="https://www.google.com/maps/search/?api=1&query=The+St+Regis+Astana" target="_blank" rel="noopener">Map ↗</a><button class="hotel-request" type="button" data-hotel-name="The St. Regis Astana" data-hotel-city="Astana" data-price="$280">View stay</button></div></div></div>
+          </article>
+          <article class="hotel-card" data-city="turkistan" data-capacity="3" data-search="rixos turkistan landmark hotel silk road">
+            <div class="hotel-photo"><img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=82" alt="Comfortable hotel room with a large window" loading="lazy"><span class="hotel-type">Landmark stay</span></div>
+            <div class="hotel-copy"><p class="hotel-city">Turkistan · New city</p><h3>Rixos Turkistan</h3><p class="hotel-rating">★ 5-star hotel · Spa & pool</p><p class="hotel-address">Bekzat Sattarkhanov Avenue 21, Turkistan</p><div class="hotel-bottom"><span class="hotel-price"><strong>From $145</strong>per room / night · sample</span><div class="hotel-actions"><a class="hotel-map" href="https://www.google.com/maps/search/?api=1&query=Rixos+Turkistan" target="_blank" rel="noopener">Map ↗</a><button class="hotel-request" type="button" data-hotel-name="Rixos Turkistan" data-hotel-city="Turkistan" data-price="$145">View stay</button></div></div></div>
+          </article>
+          <article class="hotel-card" data-city="saty" data-capacity="2" data-search="saty village guesthouse kolsai kaindy lakes mountains">
+            <div class="hotel-photo"><img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=900&q=82" alt="Cosy mountain lodge surrounded by trees" loading="lazy"><span class="hotel-type">Guesthouse example</span></div>
+            <div class="hotel-copy"><p class="hotel-city">Saty village · Kolsai Lakes</p><h3>Local guesthouse stay</h3><p class="hotel-rating">★ Family-run example · Mountain base</p><p class="hotel-address">Saty village, Raiymbek District, Almaty Region</p><div class="hotel-bottom"><span class="hotel-price"><strong>From $55</strong>per room / night · sample</span><div class="hotel-actions"><a class="hotel-map" href="https://www.google.com/maps/search/?api=1&query=Saty+village+Kazakhstan" target="_blank" rel="noopener">Map ↗</a><button class="hotel-request" type="button" data-hotel-name="Local guesthouse stay" data-hotel-city="Saty village" data-price="$55">View stay</button></div></div></div>
+          </article>
+          <article class="hotel-card" data-city="basshy" data-capacity="2" data-search="basshy village guesthouse altyn emel jetisu">
+            <div class="hotel-photo"><img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=900&q=82" alt="Small wooden guesthouse among mountain scenery" loading="lazy"><span class="hotel-type">Guesthouse example</span></div>
+            <div class="hotel-copy"><p class="hotel-city">Basshy village · Altyn-Emel</p><h3>Basshy village guesthouse</h3><p class="hotel-rating">★ Local stay example · Park gateway</p><p class="hotel-address">Basshy village, Jetisu Region</p><div class="hotel-bottom"><span class="hotel-price"><strong>From $50</strong>per room / night · sample</span><div class="hotel-actions"><a class="hotel-map" href="https://www.openstreetmap.org/search?query=Basshy%20Kazakhstan" target="_blank" rel="noopener">Map ↗</a><button class="hotel-request" type="button" data-hotel-name="Basshy village guesthouse" data-hotel-city="Basshy" data-price="$50">View stay</button></div></div></div>
+          </article>
+          <article class="hotel-card" data-city="aktau" data-capacity="3" data-search="aktau city hotel mangystau caspian sea">
+            <div class="hotel-photo"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=82" alt="Hotel pool beside a bright open landscape" loading="lazy"><span class="hotel-type">City stay example</span></div>
+            <div class="hotel-copy"><p class="hotel-city">Aktau · Caspian coast</p><h3>Aktau city hotel</h3><p class="hotel-rating">★ City base example · Mangystau</p><p class="hotel-address">Aktau city centre, Mangystau Region</p><div class="hotel-bottom"><span class="hotel-price"><strong>From $75</strong>per room / night · sample</span><div class="hotel-actions"><a class="hotel-map" href="https://www.openstreetmap.org/search?query=Aktau%20Kazakhstan" target="_blank" rel="noopener">Map ↗</a><button class="hotel-request" type="button" data-hotel-name="Aktau city hotel" data-hotel-city="Aktau" data-price="$75">View stay</button></div></div></div>
+          </article>
+          <article class="hotel-card" data-city="burabay" data-capacity="2" data-search="burabay borovoe resort guesthouse lake forest">
+            <div class="hotel-photo"><img src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=900&q=82" alt="Woodland lodge in a quiet forest setting" loading="lazy"><span class="hotel-type">Local stay example</span></div>
+            <div class="hotel-copy"><p class="hotel-city">Burabay · Lakeside area</p><h3>Burabay resort-area guesthouse</h3><p class="hotel-rating">★ Local stay example · Forest setting</p><p class="hotel-address">Burabay resort area, Akmola Region</p><div class="hotel-bottom"><span class="hotel-price"><strong>From $65</strong>per room / night · sample</span><div class="hotel-actions"><a class="hotel-map" href="https://www.openstreetmap.org/search?query=Burabay%20Kazakhstan" target="_blank" rel="noopener">Map ↗</a><button class="hotel-request" type="button" data-hotel-name="Burabay resort-area guesthouse" data-hotel-city="Burabay" data-price="$65">View stay</button></div></div></div>
+          </article>
+          <p class="hotel-empty" id="hotel-empty">No sample stays match these choices. Try another destination or fewer guests.</p>
+        </div>
+        <p class="hotel-disclaimer">Student-project demo: prices are illustrative, availability is not live, and no booking or payment is made on this site.</p>
+      </div>
+    </section>
+
+    <dialog class="stay-dialog" id="stay-dialog" aria-labelledby="dialog-hotel-name">
+      <button class="dialog-close" id="close-stay-dialog" type="button" aria-label="Close">×</button>
+      <p class="section-kicker">Your selected stay</p>
+      <h2 id="dialog-hotel-name"></h2>
+      <p class="stay-dialog-copy" id="dialog-hotel-copy"></p>
+      <p class="stay-dialog-copy">This is a university-project demo. It does not check live availability or create a reservation.</p>
+      <button class="button" id="continue-stay-demo" type="button">Continue <span aria-hidden="true">→</span></button>
+      <p class="stay-demo-result" id="stay-demo-result" aria-live="polite">Demo only: no reservation or payment was made.</p>
+    </dialog>
+
+    <section class="travel-strip" id="getting-here">
+      <div class="wrap travel-row">
+        <h2>Getting around<br>the big country.</h2>
+        <div class="travel-tip"><span aria-hidden="true">✈</span><div><strong>Fly between regions</strong>Domestic flights connect Almaty, Astana, Aktau and Shymkent.</div></div>
+        <div class="travel-tip"><span aria-hidden="true">↗</span><div><strong>Road trips need time</strong>For remote parks, arrange a local driver and check road conditions.</div></div>
+        <div class="travel-tip"><span aria-hidden="true">⌖</span><div><strong>Save offline maps</strong>Mobile coverage can be limited beyond towns and main roads.</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div class="footer-brand"><a class="brand" href="#home"><span class="brand-mark">Q</span> QAZAQ NOMAD</a><p>Small-group journeys through Kazakhstan.</p></div>
+      <div class="footer-links"><a href="#places">Explore places</a><a href="#hotel-catalog">Stays</a><a href="mailto:hello@qazaqnomad.com?subject=Kazakhstan%20trip%20enquiry">Email us</a><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a></div>
+      <div class="footer-note">Independent student project<br>Inspired by the landscapes of Kazakhstan</div>
+    </div>
+  </footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-button');
+    const destinationCards = document.querySelectorAll('.destination-card');
+    const searchInput = document.querySelector('#place-search');
+    const noResults = document.querySelector('#no-results');
+    let activeFilter = 'all';
+
+    const destinationSlugs = new Map([
+      ['Kolsai & Kaindy Lakes', 'kolsai-kaindy'],
+      ['Charyn Canyon', 'charyn-canyon'],
+      ['Almaty & Medeu', 'almaty-medeu'],
+      ['Altyn-Emel National Park', 'altyn-emel'],
+      ['Mangystau & Boszhira', 'mangystau-boszhira'],
+      ['Turkistan', 'turkistan'],
+      ['Burabay National Park', 'burabay'],
+      ['Astana', 'astana']
+    ]);
+    destinationCards.forEach((card) => {
+      const heading = card.querySelector('h3');
+      const slug = destinationSlugs.get(heading.textContent.trim());
+      if (!slug) return;
+      const pageUrl = `destination.html?place=${slug}`;
+      const titleLink = document.createElement('a');
+      titleLink.href = pageUrl;
+      titleLink.textContent = heading.textContent;
+      heading.replaceChildren(titleLink);
+      const detailsLink = card.querySelector('.map-link');
+      detailsLink.href = pageUrl;
+      detailsLink.removeAttribute('target');
+      detailsLink.removeAttribute('rel');
+      detailsLink.textContent = 'Explore place →';
+    });
+
+    document.querySelectorAll('.hotel-map').forEach((link) => {
+      if (!link.href.includes('google.com/maps')) return;
+      const query = new URL(link.href).searchParams.get('query');
+      if (query) link.href = `https://www.openstreetmap.org/search?query=${encodeURIComponent(query)}`;
+    });
+
+    function updateDestinations() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+      destinationCards.forEach((card) => {
+        const categoryMatches = activeFilter === 'all' || card.dataset.category === activeFilter;
+        const searchMatches = !query || `${card.dataset.search} ${card.textContent}`.toLowerCase().includes(query);
+        card.hidden = !(categoryMatches && searchMatches);
+        if (!card.hidden) visibleCount += 1;
+      });
+      noResults.classList.toggle('visible', visibleCount === 0);
+    }
+
+    filterButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        activeFilter = button.dataset.filter;
+        filterButtons.forEach((item) => {
+          const isActive = item === button;
+          item.classList.toggle('active', isActive);
+          item.setAttribute('aria-pressed', String(isActive));
+        });
+        updateDestinations();
+      });
+    });
+    searchInput.addEventListener('input', updateDestinations);
+
+    document.querySelectorAll('.favorite').forEach((button) => {
+      button.addEventListener('click', () => {
+        const isSaved = button.getAttribute('aria-pressed') !== 'true';
+        button.setAttribute('aria-pressed', String(isSaved));
+        button.textContent = isSaved ? '♥' : '♡';
+      });
+    });
+
+    const menuToggle = document.querySelector('#menu-toggle');
+    const siteNavigation = document.querySelector('#site-navigation');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = menuToggle.getAttribute('aria-expanded') !== 'true';
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+      menuToggle.textContent = isOpen ? '×' : '☰';
+      siteNavigation.classList.toggle('open', isOpen);
+    });
+    siteNavigation.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation');
+        menuToggle.textContent = '☰';
+        siteNavigation.classList.remove('open');
+      });
+    });
+
+    const routeSuggestions = {
+      mountains: { title: 'The mountain-and-lake loop', stops: [{ name: 'Almaty & Medeu', slug: 'almaty-medeu' }, { name: 'Charyn Canyon', slug: 'charyn-canyon' }, { name: 'Kolsai & Kaindy Lakes', slug: 'kolsai-kaindy' }] },
+      desert: { title: 'The wide-open country route', stops: [{ name: 'Mangystau & Boszhira', slug: 'mangystau-boszhira' }, { name: 'Altyn-Emel National Park', slug: 'altyn-emel' }] },
+      culture: { title: 'The Silk Road trail', stops: [{ name: 'Turkistan', slug: 'turkistan' }, { name: 'Astana', slug: 'astana' }] },
+      mix: { title: 'A little of everything', stops: [{ name: 'Almaty & Medeu', slug: 'almaty-medeu' }, { name: 'Charyn Canyon', slug: 'charyn-canyon' }, { name: 'Turkistan', slug: 'turkistan' }, { name: 'Astana', slug: 'astana' }] }
+    };
+
+    function calculateTripEstimate(days, people, roomRate, extras) {
+      const nights = days - 1;
+      const rooms = Math.ceil(people / 2);
+      const lines = [
+        { label: 'Guided trip package & shared transport', amount: 75 * people * days },
+        { label: `Accommodation · ${rooms} room${rooms === 1 ? '' : 's'} × ${nights} night${nights === 1 ? '' : 's'}`, amount: roomRate * rooms * nights }
+      ];
+
+      extras.forEach((extra) => {
+        const multiplier = extra.unit === 'group' ? 1 : extra.unit === 'person-day' ? people * days : days;
+        lines.push({ label: extra.name, amount: extra.rate * multiplier });
+      });
+
+      return { days, people, nights, rooms, lines, total: lines.reduce((sum, line) => sum + line.amount, 0) };
+    }
+
+    document.querySelector('#planner-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const days = Number(document.querySelector('#trip-days').value);
+      const people = Number(document.querySelector('#trip-people').value);
+      if (!Number.isInteger(days) || days < 2 || days > 21) {
+        document.querySelector('#trip-days').reportValidity();
+        return;
+      }
+      if (!Number.isInteger(people) || people < 1 || people > 12) {
+        document.querySelector('#trip-people').reportValidity();
+        return;
+      }
+      const route = routeSuggestions[document.querySelector('#trip-style').value];
+      const result = document.querySelector('#planner-result');
+      const stopLinks = route.stops.map((stop) => `<a class="route-stop" href="destination.html?place=${stop.slug}">${stop.name}</a>`).join(' → ');
+      const formatPrice = (amount) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(amount);
+      const stayRate = Number(document.querySelector('#trip-stay').value);
+      const extraNames = { airport: 'Airport transfer', meals: 'Meals', '4x4': 'Private 4×4', guide: 'Private guide' };
+      const extras = [...document.querySelectorAll('input[name="extras"]:checked')].map((input) => ({
+        name: extraNames[input.value],
+        rate: Number(input.dataset.rate),
+        unit: input.dataset.unit
+      }));
+      const estimate = calculateTripEstimate(days, people, stayRate, extras);
+      const breakdown = estimate.lines.map(({ label, amount }) => `<div class="cost-line"><span>${label}</span><strong>${formatPrice(amount)}</strong></div>`).join('');
+      result.innerHTML = `<strong>Estimated total: ${formatPrice(estimate.total)}</strong><div class="cost-lines">${breakdown}</div><span class="cost-note">For ${people} traveller${people === 1 ? '' : 's'} · ${days} days · ${estimate.nights} nights · USD. Planning estimate only; excludes international flights and may vary by season.</span><strong>${days}-day idea: ${route.title}</strong>${stopLinks}`;
+      result.classList.add('visible');
+    });
+
+    const hotelSearchForm = document.querySelector('#hotel-search-form');
+    const hotelCards = document.querySelectorAll('.hotel-card');
+    const hotelCity = document.querySelector('#hotel-city');
+    const hotelGuests = document.querySelector('#hotel-guests');
+    const hotelArrival = document.querySelector('#hotel-arrival');
+    const hotelDeparture = document.querySelector('#hotel-departure');
+    const hotelResults = document.querySelector('#hotel-results');
+    const hotelEmpty = document.querySelector('#hotel-empty');
+    const requestedHotelCity = new URLSearchParams(window.location.search).get('city');
+    if ([...hotelCity.options].some((option) => option.value === requestedHotelCity)) {
+      hotelCity.value = requestedHotelCity;
+    }
+
+    function updateHotelResults() {
+      const selectedCity = hotelCity.value;
+      const guests = Number(hotelGuests.value);
+      let visibleCount = 0;
+      hotelCards.forEach((card) => {
+        const cityMatches = selectedCity === 'all' || card.dataset.city === selectedCity;
+        const guestCountFits = Number(card.dataset.capacity) >= guests;
+        card.hidden = !(cityMatches && guestCountFits);
+        if (!card.hidden) visibleCount += 1;
+      });
+      hotelEmpty.classList.toggle('visible', visibleCount === 0);
+
+      const cityLabel = hotelCity.options[hotelCity.selectedIndex].text;
+      const destinationLabel = selectedCity === 'all' ? 'all destinations' : cityLabel;
+      const dateLabel = hotelArrival.value && hotelDeparture.value
+        ? ` · ${new Date(`${hotelArrival.value}T00:00:00`).toLocaleDateString('en', { month: 'short', day: 'numeric' })}–${new Date(`${hotelDeparture.value}T00:00:00`).toLocaleDateString('en', { month: 'short', day: 'numeric' })}`
+        : '';
+      hotelResults.textContent = `Showing ${visibleCount} sample ${visibleCount === 1 ? 'stay' : 'stays'} for ${destinationLabel}${dateLabel} · ${guests} ${guests === 1 ? 'guest' : 'guests'}`;
+    }
+
+    hotelSearchForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      hotelDeparture.setCustomValidity('');
+      if (hotelArrival.value && hotelDeparture.value && hotelDeparture.value <= hotelArrival.value) {
+        hotelDeparture.setCustomValidity('Check-out must be after check-in.');
+        hotelDeparture.reportValidity();
+        return;
+      }
+      updateHotelResults();
+    });
+    hotelDeparture.addEventListener('input', () => hotelDeparture.setCustomValidity(''));
+    updateHotelResults();
+
+    const stayDialog = document.querySelector('#stay-dialog');
+    const dialogHotelName = document.querySelector('#dialog-hotel-name');
+    const dialogHotelCopy = document.querySelector('#dialog-hotel-copy');
+    const stayDemoResult = document.querySelector('#stay-demo-result');
+    hotelCards.forEach((card) => {
+      const button = card.querySelector('.hotel-request');
+      button.addEventListener('click', () => {
+        dialogHotelName.textContent = button.dataset.hotelName;
+        dialogHotelCopy.textContent = `${button.dataset.hotelCity} · ${button.dataset.price} per room / night (illustrative sample price).`;
+        stayDemoResult.classList.remove('visible');
+        stayDialog.showModal();
+      });
+    });
+    document.querySelector('#close-stay-dialog').addEventListener('click', () => stayDialog.close());
+    document.querySelector('#continue-stay-demo').addEventListener('click', () => stayDemoResult.classList.add('visible'));
+  </script>
+  <script src="weather.js"></script>
+  <script src="i18n.js"></script>
+</body>
+</html>

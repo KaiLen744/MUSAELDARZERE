@@ -1,0 +1,10 @@
+.language-picker { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--line); background: rgba(255,255,255,.62); }
+.language-picker button { min-width: 34px; min-height: 28px; padding: 0 6px; border: 0; background: transparent; color: var(--muted); font-family: var(--sans); font-size: 9px; font-weight: 700; cursor: pointer; }
+.language-picker button:hover { color: var(--green); }
+.language-picker button[aria-pressed="true"] { background: var(--green); color: white; }
+@media (max-width: 680px) {
+  .nav-links .language-picker { align-self: flex-start; margin-top: 12px; }
+}
+@media (max-width: 760px) {
+  .nav .language-picker { order: 3; flex-basis: 100%; justify-content: flex-end; margin-top: -7px; padding-bottom: 8px; border: 0; background: transparent; }
+}

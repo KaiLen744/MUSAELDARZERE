@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="Explore Kazakhstan with practical route notes, local stays and an embedded map.">
+  <title>Explore Kazakhstan | Qazaq Nomad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="weather.css">
+  <link rel="stylesheet" href="i18n.css">
+  <style>
+    :root { --paper: #f6f5f0; --ink: #192b2d; --muted: #62706d; --green: #214f43; --green-deep: #173c34; --coral: #e6684c; --line: #dedfd8; --serif: 'Playfair Display', Georgia, serif; --sans: 'DM Sans', sans-serif; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); font-size: 15px; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid #e6a14c; outline-offset: 3px; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .site-header { position: sticky; z-index: 5; top: 0; border-bottom: 1px solid rgba(25,43,45,.1); background: rgba(246,245,240,.96); backdrop-filter: blur(12px); }
+    .nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: .12em; }
+    .brand-mark { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 50%; background: var(--green); color: white; font-family: var(--serif); font-size: 18px; }
+    .back-link { color: var(--green); font-size: 12px; font-weight: 700; }
+    .back-link:hover { color: var(--coral); }
+    .detail-hero { position: relative; min-height: 430px; display: flex; align-items: end; overflow: hidden; background: #29443b center 52% / cover no-repeat; color: white; }
+    .detail-hero::before { position: absolute; inset: 0; content: ''; background: linear-gradient(0deg, rgba(10,27,27,.77), rgba(10,27,27,.02) 80%); }
+    .hero-copy { position: relative; z-index: 1; padding-block: 70px 47px; }
+    .eyebrow { margin: 0 0 10px; color: #f3b07f; font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: 0; }
+    h1 { max-width: 760px; margin: 0; font-size: clamp(44px, 7vw, 76px); line-height: 1.02; }
+    .hero-copy > p:last-child { max-width: 630px; margin: 14px 0 0; color: rgba(255,255,255,.86); font-size: 14px; }
+    .content { padding-block: 54px 80px; }
+    .crumbs { margin-bottom: 27px; color: var(--muted); font-size: 11px; }
+    .crumbs a { color: var(--green); font-weight: 600; }
+    .overview { display: grid; grid-template-columns: 1fr 1fr; gap: 58px; align-items: start; }
+    .overview h2, .stay-panel h2, .map-copy h2 { margin: 0; font-size: clamp(31px, 4vw, 43px); line-height: 1.12; }
+    .overview-copy { color: #53615b; font-size: 13px; }
+    .overview-copy p { margin: 0 0 14px; }
+    .route-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 38px; padding-block: 24px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .route-panel h3 { margin: 0 0 7px; font-size: 20px; }
+    .route-panel p { margin: 0; color: #53615b; font-size: 12px; }
+    .quick-facts { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 17px; }
+    .fact { padding: 6px 9px; border: 1px solid var(--line); color: #51615a; font-size: 10px; }
+    .stay-panel { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; margin-top: 40px; padding: 25px; background: #e8eee8; }
+    .stay-panel h2 { font-size: 29px; }
+    .stay-panel p { margin: 7px 0 0; color: #53615b; font-size: 11px; }
+    .stay-label { display: block; margin-bottom: 5px; color: var(--coral); font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .button { display: inline-flex; min-height: 43px; align-items: center; justify-content: center; gap: 9px; padding: 0 17px; border: 0; border-radius: 2px; background: var(--green); color: white; font-family: var(--sans); font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .button:hover { background: var(--green-deep); }
+    .map-section { display: grid; grid-template-columns: .7fr 1.3fr; gap: 28px; align-items: center; margin-top: 58px; }
+    .map-copy p { color: var(--muted); font-size: 12px; }
+    .map-frame { width: 100%; height: 400px; display: block; border: 1px solid var(--line); background: #e9eee8; }
+    .map-credit { margin-top: 7px; color: var(--muted); font-size: 9px; }
+    .map-credit a { color: var(--green); text-decoration: underline; text-underline-offset: 2px; }
+    .page-footer { padding-block: 25px; background: #152e2b; color: #d6dfd8; font-size: 10px; }
+    .page-footer .wrap { display: flex; justify-content: space-between; gap: 15px; }
+    .not-found { min-height: 70vh; display: grid; place-items: center; text-align: center; }
+    .not-found h1 { margin-inline: auto; color: var(--ink); font-size: 46px; }
+    .not-found p { color: var(--muted); }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 34px, 560px); }
+      .detail-hero { min-height: 370px; }
+      .hero-copy { padding-block: 54px 35px; }
+      .overview, .map-section { grid-template-columns: 1fr; gap: 18px; }
+      .route-panel { grid-template-columns: 1fr; gap: 17px; margin-top: 27px; }
+      .stay-panel { grid-template-columns: 1fr; gap: 15px; padding: 20px; }
+      .stay-panel .button { justify-self: start; }
+      .map-section { margin-top: 42px; }
+      .map-frame { height: 340px; }
+      .page-footer .wrap { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-mark">Q</span> QAZAQ NOMAD</a>
+      <a class="back-link" href="index.html#places">← All destinations</a>
+      <div class="language-picker" role="group" aria-label="Choose language">
+        <button type="button" data-language="en" aria-pressed="true">EN</button>
+        <button type="button" data-language="kk" aria-pressed="false">ҚАЗ</button>
+        <button type="button" data-language="ru" aria-pressed="false">РУС</button>
+      </div>
+    </div>
+  </header>
+  <main id="destination-content"></main>
+  <footer class="page-footer"><div class="wrap"><span>Qazaq Nomad · Kazakhstan, beyond the expected.</span><span>Map data © OpenStreetMap contributors</span></div></footer>
+  <script>
+    const destinations = {
+      'kolsai-kaindy': {
+        name: 'Kolsai & Kaindy Lakes', region: 'Almaty Region · Tian Shan Mountains', tag: 'Mountains & lakes', image: 'photo-1501785888041-af3ef2852c3b', alt: 'Mountain lake framed by forest',
+        intro: 'A chain of clear alpine lakes tucked into the northern Tian Shan. Nearby Kaindy is known for the spruce trunks rising from its cool, blue water.',
+        description: 'Kolsai is best explored at walking pace: follow the lakeside paths, stay overnight in Saty and give yourself time for the mountain scenery. Kaindy sits farther along a rougher track, so plan a separate 4x4 transfer.',
+        route: 'From Almaty, drive east via Kegen to Saty village (around 4–5 hours). Continue to the park entrance by local transfer or organized 4x4. The last stretch to Kaindy is rough; arrange transport locally and check road conditions before setting out.',
+        access: 'Nearest base: Saty village', season: 'May–October', time: '1–2 days', lat: 42.99, lon: 78.32, span: .17,
+        stay: 'Local guesthouse stay', stayType: 'Family-run example · Saty village', stayAddress: 'Saty village, Raiymbek District, Almaty Region', stayNote: 'Stay in the village before an early start to the lakes. Guesthouses are locally run; confirm transport and current availability with the host.', stayCity: 'saty'
+      },
+      'charyn-canyon': {
+        name: 'Charyn Canyon', region: 'Almaty Region · Charyn National Park', tag: 'Desert & steppe', image: 'photo-1509316785289-025f5b846b35', alt: 'Sculpted red rock desert landscape',
+        intro: 'A dramatic sandstone valley where wind and water have shaped towering red walls, narrow passages and the famous Valley of Castles.',
+        description: 'The main viewpoints and Valley of Castles are reached from the national park visitor area. Go early to avoid the hottest hours, carry water and stay on signed paths around the canyon rim.',
+        route: 'From Almaty, follow the Almaty–Khorgos highway east and the signed turnoff to Charyn National Park. The drive is about 3–4 hours each way. A rental car with offline navigation or a guided day trip is the simplest option; confirm park access and road conditions before departure.',
+        access: 'Nearest base: Almaty', season: 'April–October', time: 'Full day', lat: 43.35, lon: 79.08, span: .12,
+        stay: 'Holiday Inn Almaty', stayType: 'City hotel · Almaty', stayAddress: 'Timiryazev Street 2D, Almaty', stayNote: 'Use Almaty as a comfortable base for a day trip to the canyon. For an overnight nature stop, check locally operated stays near the park.', stayCity: 'almaty'
+      },
+      'almaty-medeu': {
+        name: 'Almaty & Medeu', region: 'Almaty · Gateway to the Tian Shan', tag: 'City & mountains', image: 'photo-1519681393784-d120267933ba', alt: 'Snowy mountain peaks under a starry sky',
+        intro: 'Kazakhstan’s largest city pairs leafy boulevards and cafés with a dramatic mountain backdrop, forest trails and high-altitude viewpoints.',
+        description: 'Spend a day in the centre, then head uphill to Medeu and the mountain resort of Shymbulak. Kok Tobe offers a separate city viewpoint and can be reached by cable car from downtown.',
+        route: 'Arrive at Almaty International Airport and take a taxi or city bus into town. Medeu is about 15 km from the centre; take a city bus or taxi up Dostyk Avenue. Continue higher by cable car toward Shymbulak. Check local schedules before travel.',
+        access: 'Nearest airport: Almaty (ALA)', season: 'Year-round', time: '2–4 days', lat: 43.157, lon: 77.058, span: .045,
+        stay: 'Kazzhol Hotel Almaty', stayType: 'Central stay · Almaty', stayAddress: 'Gogol Street 127/1, Almaty', stayNote: 'A central city base for restaurants, museums and onward trips to the mountains. Sample rates in the stay finder are illustrative only.', stayCity: 'almaty'
+      },
+      'altyn-emel': {
+        name: 'Altyn-Emel National Park', region: 'Jetisu Region · Basshy village', tag: 'Desert & steppe', image: 'photo-1472396961693-142e6e269027', alt: 'Open wilderness beneath distant mountains',
+        intro: 'A vast protected landscape of dry steppe, the Singing Dune and the layered, multicoloured slopes of the Aktau hills.',
+        description: 'Distances inside the park are long and the terrain is remote. Basshy village is the usual starting point for arranging park entry and local transport to the main sights.',
+        route: 'Travel from Almaty toward Konaev and continue to Basshy village, where the park visitor point is located. Arrange entry in advance and use a local guide or suitable 4x4 for the park roads. Do not rely on mobile coverage in remote areas.',
+        access: 'Nearest base: Basshy village', season: 'April–October', time: '2 days', lat: 44.07, lon: 78.45, span: .2,
+        stay: 'Basshy village guesthouse', stayType: 'Local guesthouse example', stayAddress: 'Basshy village, Jetisu Region', stayNote: 'Stay in Basshy before entering the park. This is a sample local-stay listing; arrange the exact property and park transfer directly with a host.', stayCity: 'basshy'
+      },
+      'mangystau-boszhira': {
+        name: 'Mangystau & Boszhira', region: 'Mangystau Region · via Aktau', tag: 'Desert & steppe', image: 'photo-1500530855697-b586d89ba3ee', alt: 'Wide open desert plain at golden hour',
+        intro: 'A remote landscape of chalk plateaus, vast desert horizons and the striking limestone formations known as the Fangs of Boszhira.',
+        description: 'Mangystau is a journey rather than a quick stop. Boszhira lies far from town on unpaved tracks, with little shade or mobile coverage. Plan a multi-day expedition with a local driver.',
+        route: 'Fly to Aktau, then arrange a guided 4x4 trip with an experienced local operator. The drive to Boszhira takes several hours and the final tracks are remote and unpaved. Carry water, fuel and offline navigation; do not attempt the route in a standard city taxi.',
+        access: 'Nearest airport: Aktau (SCO)', season: 'April–October', time: '3–5 days', lat: 43.41, lon: 54.07, span: .25,
+        stay: 'Aktau city hotel', stayType: 'City stay example · Aktau', stayAddress: 'Aktau, Mangystau Region', stayNote: 'Use Aktau as the arrival and departure base. Confirm a local driver and remote-area itinerary before booking any accommodation.', stayCity: 'aktau'
+      },
+      'turkistan': {
+        name: 'Turkistan', region: 'Turkistan Region · Silk Road heritage', tag: 'Culture & history', image: 'photo-1564769625905-50e93615e769', alt: 'Ornate historic Islamic architecture',
+        intro: 'A historic Silk Road city and an important place of pilgrimage, centred on the UNESCO-listed Mausoleum of Khoja Ahmed Yasawi.',
+        description: 'The mausoleum and surrounding historical complex are close to the city centre. Allow time for the museum spaces and the wider cultural precinct; check opening hours and visitor guidance locally.',
+        route: 'Travel by intercity train or flight to Turkistan. From the station or airport, take a local taxi to the mausoleum in the city centre. Shymkent is the nearest major city, around 2–3 hours away by road.',
+        access: 'Nearest station: Turkistan', season: 'March–May, September–November', time: '1–2 days', lat: 43.297, lon: 68.269, span: .035,
+        stay: 'Rixos Turkistan', stayType: 'Landmark stay · Turkistan', stayAddress: 'Bekzat Sattarkhanov Avenue 21, Turkistan', stayNote: 'A full-service city stay close to the cultural district. Sample prices and availability are not live.', stayCity: 'turkistan'
+      },
+      'burabay': {
+        name: 'Burabay National Park', region: 'Akmola Region · forest lakes', tag: 'Lakes & forest', image: 'photo-1470252649378-9c29740c9fa8', alt: 'Sunrise over a forested mountain lake',
+        intro: 'Pine forests, clear lakes and distinctive granite outcrops make Burabay a gentle nature escape in the north of Kazakhstan.',
+        description: 'Explore the lakeside paths, forest trails and viewpoints around the resort area. Weather changes quickly, so bring layers and check local trail conditions before longer walks.',
+        route: 'From Astana, take an intercity train to Kurort-Borovoe station and arrange a short local transfer to the resort area. Driving takes about three hours. Check train times and local transport before your trip.',
+        access: 'Nearest rail stop: Kurort-Borovoe', season: 'June–September', time: '2–3 days', lat: 53.084, lon: 70.305, span: .08,
+        stay: 'Burabay resort-area guesthouse', stayType: 'Local stay example', stayAddress: 'Burabay resort area, Akmola Region', stayNote: 'Choose a locally run guesthouse or resort stay near the lakes. This sample listing is illustrative; confirm the exact address and availability with the property.', stayCity: 'burabay'
+      },
+      'astana': {
+        name: 'Astana', region: 'Northern Kazakhstan · the capital', tag: 'Culture & cities', image: 'photo-1480714378408-67cf0d13bc1b', alt: 'Modern city skyline seen across the river',
+        intro: 'A young capital known for bold contemporary architecture, riverside promenades and a distinctly modern city skyline.',
+        description: 'Start around Bayterek Tower and the central boulevard, then follow the riverfront toward the city’s museums and landmark buildings. The wide avenues make short taxi rides useful between districts.',
+        route: 'Fly into Nursultan Nazarbayev International Airport or arrive by intercity train. From the airport, take a licensed taxi or city bus into the centre. Bayterek Tower is in the central boulevard area and is easy to reach by local bus or taxi.',
+        access: 'Airport: Nursultan Nazarbayev (NQZ)', season: 'May–September', time: '2–3 days', lat: 51.128, lon: 71.43, span: .045,
+        stay: 'The St. Regis Astana', stayType: 'Riverside hotel · Astana', stayAddress: '1 Kunaev Street, Yesil River, Astana', stayNote: 'A riverside city base for exploring the capital. The stay finder shows illustrative sample rates, not live offers.', stayCity: 'astana'
+      }
+    };
+
+    const slug = new URLSearchParams(window.location.search).get('place');
+    const place = destinations[slug];
+    const content = document.querySelector('#destination-content');
+
+    if (!place) {
+      document.title = 'Destination not found | Qazaq Nomad';
+      content.innerHTML = '<section class="not-found"><div><p class="eyebrow">Qazaq Nomad</p><h1>Place not found.</h1><p>Choose a destination from the Kazakhstan guide.</p><a class="button" href="index.html#places">Browse destinations</a></div></section>';
+    } else {
+      document.title = `${place.name} | Qazaq Nomad`;
+      const photo = `https://images.unsplash.com/${place.image}?auto=format&fit=crop&w=2000&q=88`;
+      const bbox = `${place.lon - place.span},${place.lat - place.span},${place.lon + place.span},${place.lat + place.span}`;
+      const mapSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${place.lat}%2C${place.lon}`;
+      const mapLink = `https://www.openstreetmap.org/?mlat=${place.lat}&mlon=${place.lon}#map=12/${place.lat}/${place.lon}`;
+
+      content.innerHTML = `
+        <section class="detail-hero" style="background-image:url('${photo}')">
+          <div class="wrap hero-copy"><p class="eyebrow">${place.tag} · ${place.region}</p><h1>${place.name}</h1><p>${place.intro}</p></div>
+        </section>
+        <div class="wrap content">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="index.html#places">Destinations</a> / ${place.name}</nav>
+          <section class="overview"><div><p class="eyebrow">Know before you go</p><h2>A little more than a pin on a map.</h2></div><div class="overview-copy"><p>${place.description}</p><div class="quick-facts"><span class="fact">${place.access}</span><span class="fact">Best: ${place.season}</span><span class="fact">Suggested time: ${place.time}</span></div></div></section>
+          <section class="route-panel"><div><p class="eyebrow">Getting there</p><h3>Plan the journey</h3></div><p>${place.route}</p></section>
+          <section class="weather-detail-section"><div class="wrap weather-detail-layout"><div class="weather-detail-copy"><p class="eyebrow">Weather at your destination</p><h2>Check conditions before you go.</h2><p>Live conditions and today’s forecast for ${place.name}.</p></div><div id="destination-weather" data-place-id="${slug}"></div></div></section>
+          <section class="stay-panel"><div><span class="stay-label">Stay nearby</span><h2>${place.stay}</h2><p><strong>${place.stayType}</strong> · ${place.stayAddress}</p><p>${place.stayNote}</p></div><a class="button" href="index.html?city=${place.stayCity}#hotel-catalog">Browse stays <span aria-hidden="true">→</span></a></section>
+          <section class="map-section"><div class="map-copy"><p class="eyebrow">Find your way</p><h2>Map & location</h2><p>The map is embedded here, so you can explore the area without leaving this page.</p><a class="button" href="${mapLink}" target="_blank" rel="noopener">Open larger map ↗</a></div><div><iframe class="map-frame" title="OpenStreetMap showing ${place.name}" src="${mapSrc}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><p class="map-credit">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></p></div></section>
+        </div>`;
+    }
+  </script>
+  <script src="weather.js"></script>
+  <script src="i18n.js"></script>
+</body>
+</html>
