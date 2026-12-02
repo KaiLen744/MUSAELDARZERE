@@ -105,6 +105,35 @@
     .no-results { display: none; grid-column: 1 / -1; padding: 35px; text-align: center; color: var(--muted); }
     .no-results.visible { display: block; }
 
+    .guide-section { background: #f0efe8; }
+    .guide-jumps { display: flex; flex-wrap: wrap; gap: 9px; margin: -5px 0 34px; }
+    .guide-jumps a { padding: 8px 12px; border: 1px solid #d5d9d0; color: var(--green); font-size: 11px; font-weight: 700; }
+    .guide-jumps a:hover { border-color: var(--green); background: var(--green); color: white; }
+    .guide-subheading { margin: 0 0 18px; font-family: var(--serif); font-size: 29px; font-weight: 500; }
+    .top-ten-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; scroll-margin-top: 100px; }
+    .top-ten-card { min-width: 0; display: grid; grid-template-columns: 118px 1fr; gap: 15px; align-items: center; padding: 12px; background: white; border: 1px solid #e5e5dd; }
+    .top-ten-card img { width: 118px; height: 100px; display: block; object-fit: cover; }
+    .top-ten-copy { min-width: 0; }
+    .top-ten-number { display: inline-block; margin-bottom: 4px; color: var(--coral); font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+    .top-ten-copy h4 { margin: 0; font-family: var(--serif); font-size: 19px; font-weight: 500; line-height: 1.15; }
+    .top-ten-copy p { margin: 6px 0; color: #5d6863; font-size: 11px; line-height: 1.45; }
+    .top-ten-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px 12px; color: #738078; font-size: 10px; }
+    .top-ten-meta a { color: var(--green); font-weight: 700; }
+    .culture-block { margin-top: 68px; scroll-margin-top: 100px; }
+    .culture-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+    .culture-card { min-height: 186px; padding: 19px; border-top: 2px solid var(--coral); background: white; }
+    .culture-icon { display: block; margin-bottom: 12px; color: var(--coral); font-size: 21px; }
+    .culture-card h4 { margin: 0 0 8px; font-family: var(--serif); font-size: 20px; font-weight: 500; }
+    .culture-card p { margin: 0; color: #5d6863; font-size: 11px; line-height: 1.55; }
+    .season-block { margin-top: 68px; scroll-margin-top: 100px; }
+    .season-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+    .season-card { min-height: 175px; padding: 20px; background: var(--green-deep); color: white; }
+    .season-card:nth-child(even) { background: #285447; }
+    .season-months { color: #f3b07f; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .season-card h4 { margin: 8px 0; font-family: var(--serif); font-size: 23px; font-weight: 500; }
+    .season-card p { margin: 0; color: #d3ded7; font-size: 11px; line-height: 1.55; }
+    .guide-note { margin: 19px 0 0; color: var(--muted); font-size: 10px; }
+
     .story-band { background: #e8eee8; }
     .story-layout { display: grid; grid-template-columns: 1fr 1fr; min-height: 490px; }
     .story-photo { min-height: 430px; background: url('assets/kolsai-lake.jpg') center / cover no-repeat; }
@@ -198,12 +227,16 @@
     .footer-note { color: #adbbb3; font-size: 10px; text-align: right; }
 
     @media (max-width: 960px) {
+      .nav { gap: 16px; }
+      .nav-links { gap: 16px; font-size: 12px; }
+      .nav-cta { padding-inline: 12px; }
       .destination-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .planner-layout { grid-template-columns: 1fr; gap: 28px; }
       .story-copy { padding-inline: 38px; }
       .stay-grid { grid-template-columns: repeat(2, 1fr); }
       .hotel-search { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .hotel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .culture-grid, .season-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .stay-item:nth-child(3) { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
       .stay-item:nth-child(4) { border-top: 1px solid var(--line); }
       .travel-row { grid-template-columns: repeat(2, 1fr); }
@@ -232,6 +265,13 @@
       .catalog-tools { align-items: stretch; flex-direction: column-reverse; }
       .search-box { width: 100%; }
       .destination-grid { gap: 11px; }
+      .top-ten-grid { grid-template-columns: 1fr; }
+      .top-ten-card { grid-template-columns: 100px 1fr; gap: 11px; padding: 9px; }
+      .top-ten-card img { width: 100px; height: 92px; }
+      .guide-subheading { font-size: 26px; }
+      .culture-block, .season-block { margin-top: 48px; }
+      .culture-grid, .season-grid { grid-template-columns: 1fr; }
+      .culture-card, .season-card { min-height: auto; }
       .destination-image { height: 145px; }
       .destination-body { padding: 12px 11px; }
       .destination-body h3 { font-size: 18px; }
@@ -269,6 +309,7 @@
       <a class="brand" href="#home" aria-label="Qazaq Nomad home"><span class="brand-mark">Q</span> QAZAQ NOMAD</a>
       <nav class="nav-links" id="site-navigation" aria-label="Main navigation">
         <a href="#places">Places</a>
+        <a href="#discover">Kazakhstan guide</a>
         <a href="#weather">Weather</a>
         <a href="#journey">Our approach</a>
         <a href="#hotel-catalog">Where to stay</a>
@@ -354,6 +395,60 @@
             <div class="destination-body"><p class="destination-location">Astana · Northern Kazakhstan</p><h3>Astana</h3><p>Bold contemporary architecture, riverside promenades and the soaring Bayterek Tower.</p><details class="route-details"><summary>Getting there</summary><p>Fly or take an intercity train to Astana. From Nursultan Nazarbayev International Airport, reach the centre by taxi or city bus.</p></details><div class="card-meta"><span>Best from May to September</span><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Bayterek+Tower+Astana+Kazakhstan" target="_blank" rel="noopener">Open map ↗</a></div></div>
           </article>
           <p class="no-results" id="no-results">No places match that search. Try another landscape or region.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section guide-section" id="discover">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="section-kicker">The short list, and the stories behind it</p><h2>A field guide to Kazakhstan.</h2></div>
+          <p class="section-intro">Ten unforgettable stops, living traditions and a season-by-season guide to choosing your route.</p>
+        </div>
+        <nav class="guide-jumps" aria-label="Kazakhstan guide sections">
+          <a href="#top-ten">Top 10 places</a>
+          <a href="#culture">Culture & traditions</a>
+          <a href="#seasons">Seasonal guide</a>
+        </nav>
+
+        <div id="top-ten">
+          <h3 class="guide-subheading">Ten places worth the journey</h3>
+          <div class="top-ten-grid">
+            <article class="top-ten-card"><img src="assets/kolsai-lake.jpg" alt="Kolsai Lake in southeastern Kazakhstan" loading="lazy"><div class="top-ten-copy"><span class="top-ten-number">01 / LAKES</span><h4>Kolsai & Kaindy</h4><p>Alpine lakes, spruce forests and the famous submerged trunks of Kaindy.</p><div class="top-ten-meta"><span>Best: May–October</span><a href="destination.html?place=kolsai-kaindy">Explore →</a></div></div></article>
+            <article class="top-ten-card"><img src="assets/charyn-canyon.jpg" alt="Charyn Canyon in southeastern Kazakhstan" loading="lazy"><div class="top-ten-copy"><span class="top-ten-number">02 / CANYON</span><h4>Charyn Canyon</h4><p>Walk the Valley of Castles through a sculpted red-rock landscape.</p><div class="top-ten-meta"><span>Best: April–October</span><a href="destination.html?place=charyn-canyon">Explore →</a></div></div></article>
+            <article class="top-ten-card"><img src="assets/medeu-shymbulak.jpg" alt="Medeu-Shymbulak cableway near Almaty" loading="lazy"><div class="top-ten-copy"><span class="top-ten-number">03 / CITY & MOUNTAINS</span><h4>Almaty, Medeu & Shymbulak</h4><p>A lively city with mountain trails, a high-altitude rink and cable-car views.</p><div class="top-ten-meta"><span>Best: year-round</span><a href="destination.html?place=almaty-medeu">Explore →</a></div></div></article>
+            <article class="top-ten-card"><img src="assets/altyn-emel.jpg" alt="Aktau Mountains in Altyn-Emel National Park" loading="lazy"><div class="top-ten-copy"><span class="top-ten-number">04 / STEPPE</span><h4>Altyn-Emel</h4><p>Hear the Singing Dune and explore the layered Aktau hills with a local 4×4.</p><div class="top-ten-meta"><span>Best: April–October</span><a href="destination.html?place=altyn-emel">Explore →</a></div></div></article>
+            <article class="top-ten-card"><img src="assets/boszhira.jpg" alt="Boszhira limestone formations in Mangystau" loading="lazy"><div class="top-ten-copy"><span class="top-ten-number">05 / DESERT</span><h4>Mangystau & Boszhira</h4><p>Vast Ustyurt horizons and chalk cliffs on a remote guided 4×4 expedition.</p><div class="top-ten-meta"><span>Best: April–October</span><a href="destination.html?place=mangystau-boszhira">Explore →</a></div></div></article>
+            <article class="top-ten-card"><img src="assets/turkistan-mausoleum.jpg" alt="Mausoleum of Khoja Ahmed Yasawi in Turkistan" loading="lazy"><div class="top-ten-copy"><span class="top-ten-number">06 / SILK ROAD</span><h4>Turkistan</h4><p>Discover the UNESCO-listed Mausoleum of Khoja Ahmed Yasawi and its historic setting.</p><div class="top-ten-meta"><span>Best: spring & autumn</span><a href="destination.html?place=turkistan">Explore →</a></div></div></article>
+            <article class="top-ten-card"><img src="assets/burabay-lake.webp" alt="Lake Burabay in northern Kazakhstan" loading="lazy"><div class="top-ten-copy"><span class="top-ten-number">07 / LAKES & FOREST</span><h4>Burabay</h4><p>Pine-scented trails, lake shores and the granite Okzhetpes rock.</p><div class="top-ten-meta"><span>Best: June–September</span><a href="destination.html?place=burabay">Explore →</a></div></div></article>
+            <article class="top-ten-card"><img src="assets/astana-esil.jpg" alt="Night view of Astana and Bayterek Tower" loading="lazy"><div class="top-ten-copy"><span class="top-ten-number">08 / CAPITAL</span><h4>Astana</h4><p>Futuristic architecture, the Bayterek landmark and a lively riverfront.</p><div class="top-ten-meta"><span>Best: May–September</span><a href="destination.html?place=astana">Explore →</a></div></div></article>
+            <article class="top-ten-card"><img src="assets/tamgaly-petroglyphs.jpg" alt="Ancient petroglyphs at Tamgaly, Kazakhstan" loading="lazy"><div class="top-ten-copy"><span class="top-ten-number">09 / ANCIENT ART</span><h4>Tamgaly Petroglyphs</h4><p>Thousands of Bronze Age rock carvings in a UNESCO-listed archaeological landscape.</p><div class="top-ten-meta"><span>Best: spring & autumn</span><a href="https://www.google.com/maps/search/?api=1&query=Tamgaly+Petroglyphs+Kazakhstan" target="_blank" rel="noopener">Open map ↗</a></div></div></article>
+            <article class="top-ten-card"><img src="assets/korgalzhyn-reserve.jpg" alt="Flamingo at sunset in Korgalzhyn Nature Reserve" loading="lazy"><div class="top-ten-copy"><span class="top-ten-number">10 / WETLANDS</span><h4>Korgalzhyn Nature Reserve</h4><p>A vast Saryarka wetland landscape known for seasonal flamingos and migratory birds.</p><div class="top-ten-meta"><span>Best: late spring–summer</span><a href="https://www.google.com/maps/search/?api=1&query=Korgalzhyn+Nature+Reserve+Kazakhstan" target="_blank" rel="noopener">Open map ↗</a></div></div></article>
+          </div>
+          <p class="guide-note">Travel times and access vary. Check current conditions, park rules and local guidance before setting out, especially for remote areas.</p>
+        </div>
+
+        <div class="culture-block" id="culture">
+          <p class="section-kicker">Warm welcomes, living heritage</p>
+          <h3 class="guide-subheading">A little culture goes a long way</h3>
+          <div class="culture-grid">
+            <article class="culture-card"><span class="culture-icon" aria-hidden="true">⌂</span><h4>Hospitality & dastarkhan</h4><p>Sharing tea, bread and a generous table is a cherished welcome. Take your time, accept what you can, and follow your host’s lead.</p></article>
+            <article class="culture-card"><span class="culture-icon" aria-hidden="true">✦</span><h4>Nauryz: a spring beginning</h4><p>Celebrated around 21–23 March, Nauryz brings community gatherings, music and nauryz kozhe. Recipes and customs vary by family and region.</p></article>
+            <article class="culture-card"><span class="culture-icon" aria-hidden="true">♫</span><h4>Dombra & kui</h4><p>The two-string dombra carries a rich musical tradition; kui are instrumental pieces that tell stories through rhythm and melody.</p></article>
+            <article class="culture-card"><span class="culture-icon" aria-hidden="true">◇</span><h4>Yurt & felt craft</h4><p>The portable yurt and felt arts such as tekemet and syrmak reflect skill, family life and the heritage of the steppe.</p></article>
+          </div>
+        </div>
+
+        <div class="season-block" id="seasons">
+          <p class="section-kicker">Pick your pace, then pick your season</p>
+          <h3 class="guide-subheading">Kazakhstan, season by season</h3>
+          <div class="season-grid">
+            <article class="season-card"><span class="season-months">March–May</span><h4>Spring</h4><p>Celebrate Nauryz, explore Turkistan in milder weather and look for migrating birds on the steppe. Mountain conditions can still change quickly.</p></article>
+            <article class="season-card"><span class="season-months">June–August</span><h4>Summer</h4><p>Long days for Kolsai, Kaindy, Burabay and high mountain trails. Start canyon walks early and plan shade, water and heat breaks.</p></article>
+            <article class="season-card"><span class="season-months">September–November</span><h4>Autumn</h4><p>Cooler days for city walks, Silk Road sites and golden steppe scenery. Check mountain road and park access as the weather turns.</p></article>
+            <article class="season-card"><span class="season-months">December–February</span><h4>Winter</h4><p>Choose snow sports at Shymbulak or a crisp city break. Expect severe cold in many regions and check forecasts before every trip.</p></article>
+          </div>
+          <p class="guide-note">These are general seasonal pointers, not a live forecast. Kazakhstan is vast: conditions can differ sharply between regions and elevations.</p>
         </div>
       </div>
     </section>
@@ -489,7 +584,7 @@
   <footer class="site-footer">
     <div class="wrap footer-row">
       <div class="footer-brand"><a class="brand" href="#home"><span class="brand-mark">Q</span> QAZAQ NOMAD</a><p>Small-group journeys through Kazakhstan.</p></div>
-      <div class="footer-links"><a href="#places">Explore places</a><a href="#hotel-catalog">Stays</a><a href="photo-credits.html">Photo credits</a><a href="mailto:hello@qazaqnomad.com?subject=Kazakhstan%20trip%20enquiry">Email us</a><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a></div>
+      <div class="footer-links"><a href="#places">Explore places</a><a href="#discover">Kazakhstan guide</a><a href="#hotel-catalog">Stays</a><a href="photo-credits.html">Photo credits</a><a href="mailto:hello@qazaqnomad.com?subject=Kazakhstan%20trip%20enquiry">Email us</a><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a></div>
       <div class="footer-note">Independent student project<br>Inspired by the landscapes of Kazakhstan</div>
     </div>
   </footer>
